@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gym King - 微信小程序原型</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #334155;
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            --gradient-secondary: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+            --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        /* 原型容器 */
+        .prototype-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+            max-width: 1600px;
+        }
+
+        /* 手机框架 */
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background: var(--bg-dark);
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow:
+                0 25px 80px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .phone-frame::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 30px;
+            background: var(--bg-dark);
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+
+        .phone-frame::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 6px;
+            background: var(--bg-card);
+            border-radius: 3px;
+            z-index: 11;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 页面标题 */
+        .page-label {
+            text-align: center;
+            color: var(--text-primary);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding: 8px 16px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 状态栏 */
+        .status-bar {
+            height: 44px;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .status-icons {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        /* 页面内容 */
+        .page-content {
+            flex: 1;
+            padding: 0 16px 16px;
+            overflow-y: auto;
+            height: calc(100% - 44px - 70px);
+        }
+
+        /* 首页样式 */
+        .greeting {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .greeting h1 {
+            font-size: 24px;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .greeting h1 span {
+            font-size: 24px;
+        }
+
+        .notification-btn {
+            width: 44px;
+            height: 44px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .notification-btn:hover {
+            background: var(--bg-card-hover);
+            transform: scale(1.05);
+        }
+
+        /* 训练卡片 */
+        .workout-card {
+            background: var(--gradient-primary);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .workout-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .workout-card h3 {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: white;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .workout-card .title {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .workout-card .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .continue-btn {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 统计区域 */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-item {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 16px 12px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-item:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* 快速开始 */
+        .quick-start {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .quick-item {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .quick-item:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .quick-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 12px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .quick-item span {
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* 底部导航 */
+        .tab-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: var(--bg-card);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-bottom: 8px;
+            border-top: 1px solid var(--border);
+        }
+
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 8px 16px;
+            border-radius: 12px;
+        }
+
+        .tab-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .tab-item.active {
+            color: var(--primary);
+        }
+
+        .tab-item.active .tab-icon {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tab-icon {
+            font-size: 24px;
+            color: var(--text-secondary);
+        }
+
+        .tab-item.active .tab-icon {
+            color: var(--primary);
+        }
+
+        .tab-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .tab-item.active .tab-label {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* 训练页面样式 */
+        .workout-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .timer {
+            background: var(--gradient-secondary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .current-exercise {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .exercise-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .exercise-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .set-info {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .input-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .input-group {
+            text-align: center;
+        }
+
+        .input-value {
+            width: 80px;
+            height: 60px;
+            background: var(--bg-dark);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            color: var(--text-primary);
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .input-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .input-controls {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .control-btn {
+            width: 36px;
+            height: 36px;
+            background: var(--bg-card-hover);
+            border: none;
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .control-btn:hover {
+            background: var(--primary);
+        }
+
+        .multiply {
+            font-size: 24px;
+            color: var(--text-secondary);
+        }
+
+        .complete-set-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-success);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .complete-set-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+
+        /* 已完成记录 */
+        .completed-sets {
+            margin-bottom: 20px;
+        }
+
+        .set-record {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .set-record:last-child {
+            border-bottom: none;
+        }
+
+        .set-record::before {
+            content: '├─';
+            margin-right: 8px;
+            color: var(--text-muted);
+        }
+
+        .set-record:last-child::before {
+            content: '└─';
+        }
+
+        .set-record.active {
+            color: var(--primary);
+        }
+
+        /* 底部按钮 */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .action-btn {
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .action-btn.secondary {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .action-btn.danger {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* 统计页面 */
+        .stats-tabs {
+            display: flex;
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 24px;
+        }
+
+        .stats-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            border-radius: 10px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .stats-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .chart-container {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            color: var(--text-primary);
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .bar-chart {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            height: 120px;
+            padding-top: 20px;
+        }
+
+        .bar-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bar {
+            width: 32px;
+            background: var(--gradient-primary);
+            border-radius: 6px 6px 0 0;
+            transition: height 0.5s ease;
+        }
+
+        .bar-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .line-chart {
+            height: 100px;
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .line-chart svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .chart-max {
+            position: absolute;
+            right: 0;
+            top: 0;
+            background: var(--gradient-success);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* 成就列表 */
+        .achievement-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .achievement-item:hover {
+            background: var(--bg-card-hover);
+            transform: translateX(4px);
+        }
+
+        .achievement-icon {
+            font-size: 28px;
+        }
+
+        .achievement-text {
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* 个人中心页面 */
+        .profile-header {
+            text-align: center;
+            padding: 24px 0;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 24px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .profile-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .profile-days {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .profile-days span {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .menu-item:hover {
+            background: var(--bg-card-hover);
+            transform: translateX(4px);
+        }
+
+        .menu-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .menu-icon {
+            font-size: 22px;
+        }
+
+        .menu-text {
+            color: var(--text-primary);
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .menu-arrow {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* 计划页面 */
+        .plan-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .plan-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .plan-card.active {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+        }
+
+        .plan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .plan-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .plan-badge {
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .plan-badge.beginner {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .plan-badge.intermediate {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--secondary);
+        }
+
+        .plan-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .plan-days {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .day-tag {
+            padding: 6px 12px;
+            background: var(--bg-dark);
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .add-plan-btn {
+            width: 100%;
+            padding: 16px;
+            background: transparent;
+            border: 2px dashed var(--border);
+            border-radius: 16px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .add-plan-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* 滚动条样式 */
+        .page-content::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .page-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .page-content::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 2px;
+        }
+
+        /* 动画 */
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .live-indicator {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="prototype-container">
+
+        <!-- 页面1: 首页 -->
+        <div class="page-wrapper">
+            <div class="page-label">🏠 首页 - Today</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <span>📶</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+
+                    <div class="page-content">
+                        <div class="greeting">
+                            <h1><span>☀️</span> 早上好，健身王</h1>
+                            <div class="notification-btn">🔔</div>
+                        </div>
+
+                        <div class="workout-card">
+                            <h3>今日训练进度</h3>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%"></div>
+                            </div>
+                            <div class="title">胸部训练日</div>
+                            <div class="subtitle">已完成 4/5 组</div>
+                            <button class="continue-btn">继续训练 →</button>
+                        </div>
+
+                        <div class="section-title">📊 本周统计</div>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value">4次</div>
+                                <div class="stat-label">训练</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">2h</div>
+                                <div class="stat-label">时长</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">12k</div>
+                                <div class="stat-label">训练量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">🔥3</div>
+                                <div class="stat-label">连续</div>
+                            </div>
+                        </div>
+
+                        <div class="section-title">🎯 快速开始</div>
+                        <div class="quick-start">
+                            <div class="quick-item">
+                                <div class="quick-icon">💪</div>
+                                <span>胸部</span>
+                            </div>
+                            <div class="quick-item">
+                                <div class="quick-icon">🔙</div>
+                                <span>背部</span>
+                            </div>
+                            <div class="quick-item">
+                                <div class="quick-icon">🦵</div>
+                                <span>腿部</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-bar">
+                        <div class="tab-item active">
+                            <span class="tab-icon">🏠</span>
+                            <span class="tab-label">首页</span>
+                        </div>
+                        <div class="tab-item">
+                            <span class="tab-icon">📋</span>
+                            <span class="tab-label">计划</span>
+                        </div>
+                        <div class="tab-item">
+                            <span class="tab-icon">📊</span>
+                            <span class="tab-label">统计</span>
+                        </div>
+                        <div class="tab-item">
+                            <span class="tab-icon">👤</span>
+                            <span class="tab-label">我的</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面2: 训练记录页 -->
+        <div class="page-wrapper">
+            <div class="page-label">🏋️ 训练记录</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>9:45</span>
+                        <div class="status-icons">
+                            <div class="live-indicator"></div>
+                            <span>📶</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+
+                    <div class="page-content">
+                        <div class="workout-header">
+                            <div class="back-btn">
+                                <span>←</span>
+                                <span>胸部训练</span>
+                            </div>
+                            <div class="timer">⏱️ 45:32</div>
+                        </div>
+
+                        <div class="section-title">📍 当前动作 (2/5)</div>
+
+                        <div class="current-exercise">
+                            <div class="exercise-header">
+                                <div class="exercise-icon">🏋️</div>
+                                <div class="exercise-name">卧推</div>
+                            </div>
+
+                            <div class="set-info">第 3 组 / 共 4 组</div>
+
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <input type="text" class="input-value" value="60" readonly>
+                                    <div class="input-label">重量 (kg)</div>
+                                    <div class="input-controls">
+                                        <button class="control-btn">-</button>
+                                        <button class="control-btn">+</button>
+                                    </div>
+                                </div>
+                                <span class="multiply">×</span>
+                                <div class="input-group">
+                                    <input type="text" class="input-value" value="12" readonly>
+                                    <div class="input-label">次数</div>
+                                    <div class="input-controls">
+                                        <button class="control-btn">-</button>
+                                        <button class="control-btn">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="complete-set-btn">
+                                <span>✓</span>
+                                完成本组
+                            </button>
+                        </div>
+
+                        <div class="section-title">📝 已完成</div>
+                        <div class="completed-sets">
+                            <div class="set-record">组1: 50kg × 15次 ✓</div>
+                            <div class="set-record">组2: 55kg × 12次 ✓</div>
+                            <div class="set-record active">组3: 进行中...</div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="action-btn secondary">跳过动作</button>
+                            <button class="action-btn danger">结束训练</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面3: 数据统计页 -->
+        <div class="page-wrapper">
+            <div class="page-label">📊 数据统计</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <span>📶</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+
+                    <div class="page-content">
+                        <div class="greeting" style="margin-bottom: 16px;">
+                            <h1>📊 我的数据</h1>
+                        </div>
+
+                        <div class="stats-tabs">
+                            <div class="stats-tab active">周</div>
+                            <div class="stats-tab">月</div>
+                            <div class="stats-tab">年</div>
+                        </div>
+
+                        <div class="chart-container">
+                            <div class="chart-title">训练频次</div>
+                            <div class="bar-chart">
+                                <div class="bar-wrapper">
+                                    <div class="bar" style="height: 60px"></div>
+                                    <span class="bar-label">一</span>
+                                </div>
+                                <div class="bar-wrapper">
+                                    <div class="bar" style="height: 80px"></div>
+                                    <span class="bar-label">二</span>
+                                </div>
+                                <div class="bar-wrapper">
+                                    <div class="bar" style="height: 40px"></div>
+                                    <span class="bar-label">三</span>
+                                </div>
+                                <div class="bar-wrapper">
+                                    <div class="bar" style="height: 100px"></div>
+                                    <span class="bar-label">四</span>
+                                </div>
+                                <div class="bar-wrapper">
+                                    <div class="bar" style="height: 90px"></div>
+                                    <span class="bar-label">五</span>
+                                </div>
+                                <div class="bar-wrapper">
+                                    <div class="bar" style="height: 70px"></div>
+                                    <span class="bar-label">六</span>
+                                </div>
+                                <div class="bar-wrapper">
+                                    <div class="bar" style="height: 50px"></div>
+                                    <span class="bar-label">日</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <div class="chart-title">力量进步 - 卧推 📈</div>
+                            <div class="line-chart">
+                                <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+                                    <defs>
+                                        <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" style="stop-color:#6366f1" />
+                                            <stop offset="100%" style="stop-color:#8b5cf6" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M0,80 Q50,70 100,60 T200,40 T300,20" fill="none"
+                                        stroke="url(#lineGradient)" stroke-width="3" />
+                                    <circle cx="300" cy="20" r="6" fill="#10b981" />
+                                </svg>
+                                <div class="chart-max">最大: 70kg</div>
+                            </div>
+                        </div>
+
+                        <div class="section-title">🏅 本月成就</div>
+                        <div class="achievement-list">
+                            <div class="achievement-item">
+                                <span class="achievement-icon">🏅</span>
+                                <span class="achievement-text">连续打卡7天</span>
+                            </div>
+                            <div class="achievement-item">
+                                <span class="achievement-icon">💪</span>
+                                <span class="achievement-text">卧推突破70kg</span>
+                            </div>
+                            <div class="achievement-item">
+                                <span class="achievement-icon">🔥</span>
+                                <span class="achievement-text">本周训练王</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-bar">
+                        <div class="tab-item">
+                            <span class="tab-icon">🏠</span>
+                            <span class="tab-label">首页</span>
+                        </div>
+                        <div class="tab-item">
+                            <span class="tab-icon">📋</span>
+                            <span class="tab-label">计划</span>
+                        </div>
+                        <div class="tab-item active">
+                            <span class="tab-icon">📊</span>
+                            <span class="tab-label">统计</span>
+                        </div>
+                        <div class="tab-item">
+                            <span class="tab-icon">👤</span>
+                            <span class="tab-label">我的</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面4: 训练计划页 -->
+        <div class="page-wrapper">
+            <div class="page-label">📋 训练计划</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <span>📶</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+
+                    <div class="page-content">
+                        <div class="greeting" style="margin-bottom: 16px;">
+                            <h1>📋 训练计划</h1>
+                        </div>
+
+                        <div class="plan-card active">
+                            <div class="plan-header">
+                                <div class="plan-name">新手胸背腿三分化</div>
+                                <span class="plan-badge beginner">新手</span>
+                            </div>
+                            <div class="plan-desc">适合入门者的基础训练计划，每周三练</div>
+                            <div class="plan-days">
+                                <span class="day-tag">💪 胸部日</span>
+                                <span class="day-tag">🔙 背部日</span>
+                                <span class="day-tag">🦵 腿部日</span>
+                            </div>
+                        </div>
+
+                        <div class="plan-card">
+                            <div class="plan-header">
+                                <div class="plan-name">进阶力量训练</div>
+                                <span class="plan-badge intermediate">进阶</span>
+                            </div>
+                            <div class="plan-desc">针对有一定基础的训练者，提升整体力量</div>
+                            <div class="plan-days">
+                                <span class="day-tag">推日</span>
+                                <span class="day-tag">拉日</span>
+                                <span class="day-tag">腿日</span>
+                                <span class="day-tag">休息</span>
+                            </div>
+                        </div>
+
+                        <div class="plan-card">
+                            <div class="plan-header">
+                                <div class="plan-name">减脂塑形计划</div>
+                                <span class="plan-badge beginner">减脂</span>
+                            </div>
+                            <div class="plan-desc">高强度间歇训练，快速燃脂塑形</div>
+                            <div class="plan-days">
+                                <span class="day-tag">HIIT</span>
+                                <span class="day-tag">力量</span>
+                                <span class="day-tag">有氧</span>
+                            </div>
+                        </div>
+
+                        <button class="add-plan-btn">
+                            <span>+</span>
+                            创建自定义计划
+                        </button>
+                    </div>
+
+                    <div class="tab-bar">
+                        <div class="tab-item">
+                            <span class="tab-icon">🏠</span>
+                            <span class="tab-label">首页</span>
+                        </div>
+                        <div class="tab-item active">
+                            <span class="tab-icon">📋</span>
+                            <span class="tab-label">计划</span>
+                        </div>
+                        <div class="tab-item">
+                            <span class="tab-icon">📊</span>
+                            <span class="tab-label">统计</span>
+                        </div>
+                        <div class="tab-item">
+                            <span class="tab-icon">👤</span>
+                            <span class="tab-label">我的</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面5: 个人中心 -->
+        <div class="page-wrapper">
+            <div class="page-label">👤 个人中心</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <span>📶</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+
+                    <div class="page-content">
+                        <div class="profile-header">
+                            <div class="avatar">👤</div>
+                            <div class="profile-name">健身王</div>
+                            <div class="profile-days">已坚持 <span>30</span> 天</div>
+                        </div>
+
+                        <div class="menu-list">
+                            <div class="menu-item">
+                                <div class="menu-left">
+                                    <span class="menu-icon">📊</span>
+                                    <span class="menu-text">身体数据</span>
+                                </div>
+                                <span class="menu-arrow">›</span>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-left">
+                                    <span class="menu-icon">🏅</span>
+                                    <span class="menu-text">我的成就</span>
+                                </div>
+                                <span class="menu-arrow">›</span>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-left">
+                                    <span class="menu-icon">📚</span>
+                                    <span class="menu-text">收藏动作</span>
+                                </div>
+                                <span class="menu-arrow">›</span>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-left">
+                                    <span class="menu-icon">📅</span>
+                                    <span class="menu-text">训练日历</span>
+                                </div>
+                                <span class="menu-arrow">›</span>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-left">
+                                    <span class="menu-icon">⚙️</span>
+                                    <span class="menu-text">设置</span>
+                                </div>
+                                <span class="menu-arrow">›</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-bar">
+                        <div class="tab-item">
+                            <span class="tab-icon">🏠</span>
+                            <span class="tab-label">首页</span>
+                        </div>
+                        <div class="tab-item">
+                            <span class="tab-icon">📋</span>
+                            <span class="tab-label">计划</span>
+                        </div>
+                        <div class="tab-item">
+                            <span class="tab-icon">📊</span>
+                            <span class="tab-label">统计</span>
+                        </div>
+                        <div class="tab-item active">
+                            <span class="tab-icon">👤</span>
+                            <span class="tab-label">我的</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 添加一些交互效果
+        document.querySelectorAll('.tab-item').forEach(tab => {
+            tab.addEventListener('click', function () {
+                const parent = this.closest('.tab-bar');
+                parent.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('.stats-tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+                const parent = this.closest('.stats-tabs');
+                parent.querySelectorAll('.stats-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // 按钮点击效果
+        document.querySelectorAll('button, .quick-item, .menu-item, .plan-card').forEach(el => {
+            el.addEventListener('mousedown', function () {
+                this.style.transform = 'scale(0.98)';
+            });
+            el.addEventListener('mouseup', function () {
+                this.style.transform = '';
+            });
+            el.addEventListener('mouseleave', function () {
+                this.style.transform = '';
+            });
+        });
+    </script>
+</body>
+
+</html>
