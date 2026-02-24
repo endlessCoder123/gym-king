@@ -899,6 +899,1787 @@
             color: var(--primary);
         }
 
+        /* ===== 计划页面增强样式 ===== */
+        .plan-tabs {
+            display: flex;
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 20px;
+        }
+
+        .plan-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            border-radius: 10px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .plan-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .plan-stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .plan-stat {
+            background: var(--bg-card);
+            border-radius: 14px;
+            padding: 14px 10px;
+            text-align: center;
+        }
+
+        .plan-stat .ps-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .plan-stat .ps-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .plan-card-enhanced {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .plan-card-enhanced:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .plan-card-enhanced.active {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.08) 100%);
+        }
+
+        .plan-card-enhanced .plan-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .plan-card-enhanced .plan-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .plan-card-enhanced .plan-meta {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 14px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .plan-card-enhanced .plan-exercises-preview {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .plan-exercise-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: var(--bg-dark);
+            border-radius: 12px;
+        }
+
+        .plan-exercise-row .ex-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .plan-exercise-row .ex-icon {
+            width: 34px;
+            height: 34px;
+            background: var(--gradient-primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .plan-exercise-row .ex-name {
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .plan-exercise-row .ex-detail {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .plan-card-enhanced .plan-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .plan-card-enhanced .plan-footer .pf-label {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .plan-card-enhanced .plan-footer .pf-btn {
+            padding: 8px 18px;
+            border-radius: 10px;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .plan-card-enhanced .plan-footer .pf-btn.primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .plan-card-enhanced .plan-footer .pf-btn.primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+        }
+
+        .plan-card-enhanced .plan-footer .pf-btn.outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        /* 计划详情页样式 */
+        .detail-hero {
+            background: var(--gradient-primary);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .detail-hero::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -20%;
+            width: 180px;
+            height: 180px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+        }
+
+        .detail-hero .dh-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .detail-hero .dh-desc {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 16px;
+        }
+
+        .detail-hero .dh-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .detail-hero .dh-stat {
+            text-align: center;
+        }
+
+        .detail-hero .dh-stat .dhs-val {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .detail-hero .dh-stat .dhs-lbl {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .day-selector {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .day-selector::-webkit-scrollbar {
+            height: 0;
+        }
+
+        .day-chip {
+            padding: 8px 16px;
+            background: var(--bg-card);
+            border-radius: 10px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .day-chip.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .day-chip:hover:not(.active) {
+            border-color: var(--primary);
+        }
+
+        .exercise-list-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .exercise-list-item:hover {
+            border-color: var(--border);
+            transform: translateX(4px);
+        }
+
+        .eli-index {
+            width: 28px;
+            height: 28px;
+            background: var(--bg-dark);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+
+        .eli-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .eli-icon.chest {
+            background: rgba(239, 68, 68, 0.15);
+        }
+
+        .eli-icon.back {
+            background: rgba(59, 130, 246, 0.15);
+        }
+
+        .eli-icon.legs {
+            background: rgba(16, 185, 129, 0.15);
+        }
+
+        .eli-icon.shoulder {
+            background: rgba(245, 158, 11, 0.15);
+        }
+
+        .eli-icon.arm {
+            background: rgba(168, 85, 247, 0.15);
+        }
+
+        .eli-info {
+            flex: 1;
+        }
+
+        .eli-info .eli-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .eli-info .eli-sets {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .eli-target {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .eli-target .elt-val {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-light);
+        }
+
+        .eli-target .elt-lbl {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .detail-start-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+            margin-top: 8px;
+        }
+
+        .detail-start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* 创建计划页样式 */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            color: var(--text-primary);
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        textarea.form-input {
+            resize: none;
+            min-height: 70px;
+            font-family: inherit;
+        }
+
+        .level-selector {
+            display: flex;
+            gap: 10px;
+        }
+
+        .level-option {
+            flex: 1;
+            padding: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .level-option.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .level-option .lo-icon {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .level-option .lo-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .level-option.selected .lo-text {
+            color: var(--primary-light);
+        }
+
+        .day-builder {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .day-builder-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .day-builder-header .dbh-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .day-builder-header .dbh-delete {
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        .day-builder-header .dbh-delete:hover {
+            color: var(--danger);
+        }
+
+        .day-exercise-mini {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: var(--bg-dark);
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .day-exercise-mini .dem-icon {
+            font-size: 16px;
+        }
+
+        .day-exercise-mini .dem-name {
+            flex: 1;
+            font-size: 13px;
+            color: var(--text-primary);
+        }
+
+        .day-exercise-mini .dem-sets {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .add-exercise-mini {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            color: var(--text-muted);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-exercise-mini:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .add-day-btn {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            border: 2px dashed var(--border);
+            border-radius: 14px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.3s;
+            margin-bottom: 16px;
+        }
+
+        .add-day-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .save-plan-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-success);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .save-plan-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+
+        /* ===== 创建计划多步骤增强样式 ===== */
+        .step-progress {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 24px;
+            padding: 0 10px;
+        }
+
+        .step-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .step-dot.active {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 0 16px rgba(99, 102, 241, 0.4);
+        }
+
+        .step-dot.done {
+            background: var(--success);
+            color: white;
+        }
+
+        .step-dot.pending {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .step-line {
+            flex: 1;
+            height: 2px;
+            background: var(--border);
+            margin: 0 4px;
+        }
+
+        .step-line.done {
+            background: var(--success);
+        }
+
+        .step-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: -4px;
+            margin-bottom: 20px;
+            padding: 0 4px;
+        }
+
+        .step-label-text {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+            width: 60px;
+        }
+
+        .step-label-text.active {
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        .goal-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .goal-chip {
+            padding: 10px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .goal-chip.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.12);
+            color: var(--primary-light);
+        }
+
+        .freq-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .freq-option {
+            padding: 14px 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .freq-option.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .freq-option .fo-num {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .freq-option.selected .fo-num {
+            color: var(--primary-light);
+        }
+
+        .freq-option .fo-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .rest-options {
+            display: flex;
+            gap: 8px;
+        }
+
+        .rest-chip {
+            flex: 1;
+            padding: 12px 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .rest-chip.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-light);
+        }
+
+        .form-next-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+            margin-top: 8px;
+        }
+
+        .form-next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* 搜索栏 */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            margin-bottom: 16px;
+            transition: all 0.3s;
+        }
+
+        .search-bar:focus-within {
+            border-color: var(--primary);
+        }
+
+        .search-bar .search-icon {
+            font-size: 16px;
+            color: var(--text-muted);
+        }
+
+        .search-bar input {
+            flex: 1;
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .search-bar input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* 肌群筛选 */
+        .muscle-filters {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            margin-bottom: 16px;
+        }
+
+        .muscle-filters::-webkit-scrollbar {
+            height: 0;
+        }
+
+        .muscle-filter {
+            padding: 8px 14px;
+            background: var(--bg-card);
+            border-radius: 10px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .muscle-filter.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .muscle-filter:hover:not(.active) {
+            border-color: var(--primary);
+        }
+
+        /* 动作选择卡片 */
+        .exercise-pick-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: var(--bg-card);
+            border-radius: 14px;
+            margin-bottom: 10px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .exercise-pick-card:hover {
+            border-color: var(--border);
+        }
+
+        .exercise-pick-card.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .epc-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .exercise-pick-card.selected .epc-check {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .epc-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .epc-icon.chest-bg {
+            background: rgba(239, 68, 68, 0.15);
+        }
+
+        .epc-icon.back-bg {
+            background: rgba(59, 130, 246, 0.15);
+        }
+
+        .epc-icon.legs-bg {
+            background: rgba(16, 185, 129, 0.15);
+        }
+
+        .epc-icon.shoulder-bg {
+            background: rgba(245, 158, 11, 0.15);
+        }
+
+        .epc-icon.arm-bg {
+            background: rgba(168, 85, 247, 0.15);
+        }
+
+        .epc-icon.core-bg {
+            background: rgba(236, 72, 153, 0.15);
+        }
+
+        .epc-info {
+            flex: 1;
+        }
+
+        .epc-info .epc-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .epc-info .epc-muscle {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .epc-sets-config {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .epc-sets-config .esc-val {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary-light);
+        }
+
+        .epc-sets-config .esc-lbl {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .selected-count-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .selected-count-bar .scb-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .selected-count-bar .scb-text span {
+            color: var(--primary-light);
+            font-weight: 700;
+        }
+
+        .selected-count-bar .scb-clear {
+            font-size: 13px;
+            color: var(--danger);
+            cursor: pointer;
+        }
+
+        /* 预览样式 */
+        .preview-summary {
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-summary::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 140px;
+            height: 140px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+        }
+
+        .preview-summary .ps-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .preview-summary .ps-desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 14px;
+        }
+
+        .preview-summary .ps-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .preview-summary .ps-tag {
+            padding: 5px 12px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            font-size: 12px;
+            color: white;
+        }
+
+        .preview-day-section {
+            margin-bottom: 16px;
+        }
+
+        .preview-day-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .preview-day-header .pdh-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .preview-day-header .pdh-info {
+            flex: 1;
+        }
+
+        .preview-day-header .pdh-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .preview-day-header .pdh-count {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .preview-exercise-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            margin-bottom: 6px;
+        }
+
+        .preview-exercise-row .per-idx {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .preview-exercise-row .per-name {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .preview-exercise-row .per-sets {
+            font-size: 12px;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .btn-row .btn-secondary {
+            flex: 1;
+            padding: 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .btn-row .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary-light);
+        }
+
+        .btn-row .btn-primary {
+            flex: 2;
+            padding: 14px;
+            background: var(--gradient-success);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: all 0.3s;
+        }
+
+        .toggle-switch.on::after {
+            left: 22px;
+        }
+
+        .ed-notes {
+            width: 100%;
+            min-height: 60px;
+            padding: 12px 14px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 13px;
+            resize: none;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .ed-notes:focus {
+            border-color: var(--primary);
+        }
+
+        .ed-notes::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* ===== 已选动作排序样式 ===== */
+        .reorder-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px;
+            background: var(--bg-card);
+            border-radius: 14px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .reorder-card:hover {
+            border-color: var(--primary);
+        }
+
+        .reorder-card.dragging {
+            opacity: 0.6;
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .rc-drag {
+            font-size: 18px;
+            color: var(--text-muted);
+            cursor: grab;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .rc-idx {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .rc-info {
+            flex: 1;
+        }
+
+        .rc-info .rc-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .rc-info .rc-config {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .rc-info .rc-config .rc-edit {
+            color: var(--primary-light);
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .rc-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .rc-actions .rca-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            background: transparent;
+        }
+
+        .rc-actions .rca-btn.edit {
+            color: var(--primary-light);
+        }
+
+        .rc-actions .rca-btn.edit:hover {
+            background: rgba(99, 102, 241, 0.15);
+        }
+
+        .rc-actions .rca-btn.delete {
+            color: var(--danger);
+        }
+
+        .rc-actions .rca-btn.delete:hover {
+            background: rgba(239, 68, 68, 0.15);
+        }
+
+        .workout-summary-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 16px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .wsc-item {
+            text-align: center;
+        }
+
+        .wsc-item .wsi-val {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        .wsc-item .wsi-lbl {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-subtitle .ss-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* ===== 动作库浏览页样式 ===== */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .category-card {
+            padding: 16px 8px;
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .category-card.active {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-card .cc-icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .category-card .cc-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .category-card .cc-count {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 2px;
+        }
+
+        .cc-chest {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .cc-back {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        }
+
+        .cc-shoulder {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        .cc-legs {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .cc-arms {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+        }
+
+        .cc-core {
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+        }
+
+        .lib-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 16px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 3px;
+        }
+
+        .lib-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .lib-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .ex-lib-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .ex-lib-card:hover {
+            border-color: var(--primary);
+        }
+
+        .elc-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .elc-top .elc-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .elc-top .elc-info {
+            flex: 1;
+        }
+
+        .elc-top .elc-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .elc-top .elc-type {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .elc-top .elc-diff {
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .elc-diff.easy {
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+        }
+
+        .elc-diff.medium {
+            background: rgba(245, 158, 11, 0.15);
+            color: #f59e0b;
+        }
+
+        .elc-diff.hard {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+        }
+
+        .elc-muscles {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .elc-muscle-tag {
+            padding: 4px 10px;
+            background: rgba(99, 102, 241, 0.08);
+            border-radius: 6px;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .elc-muscle-tag.primary {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        .elc-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .elc-bottom .elcb-rec {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .elc-bottom .elcb-add {
+            padding: 6px 16px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .elc-bottom .elcb-add:hover {
+            transform: scale(1.05);
+        }
+
+        .bottom-action-bar {
+            position: sticky;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 12px 16px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .bottom-action-bar .bab-info {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .bottom-action-bar .bab-info span {
+            color: var(--primary-light);
+            font-weight: 700;
+        }
+
+        .bottom-action-bar .bab-btn {
+            padding: 10px 20px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .bottom-action-bar .bab-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* ===== 添加训练日页样式 ===== */
+        .emoji-picker {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .emoji-pick {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .emoji-pick:hover {
+            border-color: var(--border);
+        }
+
+        .emoji-pick.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.12);
+            box-shadow: 0 0 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .muscle-multi-select {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .muscle-select-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .muscle-select-item:hover {
+            border-color: var(--primary);
+        }
+
+        .muscle-select-item.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .muscle-select-item .msi-icon {
+            font-size: 20px;
+        }
+
+        .muscle-select-item .msi-name {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .muscle-select-item.selected .msi-name {
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        .muscle-select-item .msi-check {
+            margin-left: auto;
+            font-size: 14px;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .muscle-select-item.selected .msi-check {
+            opacity: 1;
+            color: var(--primary-light);
+        }
+
+        .training-type-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .type-card {
+            padding: 16px 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .type-card:hover {
+            border-color: var(--primary);
+        }
+
+        .type-card.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .type-card .tc-icon {
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .type-card .tc-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .type-card.selected .tc-name {
+            color: var(--primary-light);
+        }
+
+        .type-card .tc-desc {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .duration-display {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            background: var(--bg-card);
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .duration-display .dd-val {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-light);
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .duration-display .dd-unit {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .duration-display .dd-slider {
+            flex: 1;
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .duration-display .dd-slider .dds-fill {
+            height: 100%;
+            width: 60%;
+            background: var(--gradient-primary);
+            border-radius: 3px;
+        }
+
+        .duration-display .dd-slider .dds-handle {
+            position: absolute;
+            top: 50%;
+            left: 60%;
+            transform: translate(-50%, -50%);
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .existing-days-preview {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .existing-days-preview::-webkit-scrollbar {
+            height: 0;
+        }
+
+        .edp-card {
+            min-width: 120px;
+            padding: 12px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .edp-card .edpc-icon {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .edp-card .edpc-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .edp-card .edpc-count {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .edp-card.new-day {
+            border: 2px dashed var(--primary);
+            background: rgba(99, 102, 241, 0.06);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .edp-card.new-day .edpc-icon {
+            color: var(--primary-light);
+        }
+
+        .edp-card.new-day .edpc-name {
+            color: var(--primary-light);
+        }
+
         /* 滚动条样式 */
         .page-content::-webkit-scrollbar {
             width: 4px;
@@ -1217,9 +2998,9 @@
             </div>
         </div>
 
-        <!-- 页面4: 训练计划页 -->
+        <!-- 页面4: 训练计划列表页（细化版） -->
         <div class="page-wrapper">
-            <div class="page-label">📋 训练计划</div>
+            <div class="page-label">📋 训练计划 - 列表</div>
             <div class="phone-frame">
                 <div class="phone-screen">
                     <div class="status-bar">
@@ -1233,50 +3014,109 @@
                     <div class="page-content">
                         <div class="greeting" style="margin-bottom: 16px;">
                             <h1>📋 训练计划</h1>
+                            <div class="notification-btn">＋</div>
                         </div>
 
-                        <div class="plan-card active">
-                            <div class="plan-header">
-                                <div class="plan-name">新手胸背腿三分化</div>
-                                <span class="plan-badge beginner">新手</span>
+                        <!-- 计划分类Tab -->
+                        <div class="plan-tabs">
+                            <div class="plan-tab active">我的计划</div>
+                            <div class="plan-tab">推荐模板</div>
+                        </div>
+
+                        <!-- 计划概览统计 -->
+                        <div class="plan-stats-row">
+                            <div class="plan-stat">
+                                <div class="ps-value">3</div>
+                                <div class="ps-label">进行中</div>
                             </div>
-                            <div class="plan-desc">适合入门者的基础训练计划，每周三练</div>
-                            <div class="plan-days">
-                                <span class="day-tag">💪 胸部日</span>
-                                <span class="day-tag">🔙 背部日</span>
-                                <span class="day-tag">🦵 腿部日</span>
+                            <div class="plan-stat">
+                                <div class="ps-value">156</div>
+                                <div class="ps-label">已完成次</div>
+                            </div>
+                            <div class="plan-stat">
+                                <div class="ps-value">84%</div>
+                                <div class="ps-label">完成率</div>
                             </div>
                         </div>
 
-                        <div class="plan-card">
-                            <div class="plan-header">
-                                <div class="plan-name">进阶力量训练</div>
+                        <!-- 计划卡片1 - 当前使用中 -->
+                        <div class="plan-card-enhanced active">
+                            <div class="plan-top">
+                                <div>
+                                    <div class="plan-title">新手胸背腿三分化</div>
+                                    <div class="plan-meta">
+                                        <span>🕐 每周3练</span>
+                                        <span>📅 已用4周</span>
+                                        <span>👤 156人使用</span>
+                                    </div>
+                                </div>
+                                <span class="plan-badge beginner">使用中</span>
+                            </div>
+                            <div class="plan-exercises-preview">
+                                <div class="plan-exercise-row">
+                                    <div class="ex-left">
+                                        <div class="ex-icon">💪</div>
+                                        <span class="ex-name">胸部日</span>
+                                    </div>
+                                    <span class="ex-detail">5个动作</span>
+                                </div>
+                                <div class="plan-exercise-row">
+                                    <div class="ex-left">
+                                        <div class="ex-icon">🔙</div>
+                                        <span class="ex-name">背部日</span>
+                                    </div>
+                                    <span class="ex-detail">5个动作</span>
+                                </div>
+                                <div class="plan-exercise-row">
+                                    <div class="ex-left">
+                                        <div class="ex-icon">🦵</div>
+                                        <span class="ex-name">腿部日</span>
+                                    </div>
+                                    <span class="ex-detail">4个动作</span>
+                                </div>
+                            </div>
+                            <div class="plan-footer">
+                                <span class="pf-label">上次训练: 昨天</span>
+                                <button class="pf-btn primary">查看详情 →</button>
+                            </div>
+                        </div>
+
+                        <!-- 计划卡片2 -->
+                        <div class="plan-card-enhanced">
+                            <div class="plan-top">
+                                <div>
+                                    <div class="plan-title">进阶力量训练 PPL</div>
+                                    <div class="plan-meta">
+                                        <span>🕐 每周6练</span>
+                                        <span>📅 已用2周</span>
+                                    </div>
+                                </div>
                                 <span class="plan-badge intermediate">进阶</span>
                             </div>
-                            <div class="plan-desc">针对有一定基础的训练者，提升整体力量</div>
-                            <div class="plan-days">
-                                <span class="day-tag">推日</span>
-                                <span class="day-tag">拉日</span>
-                                <span class="day-tag">腿日</span>
-                                <span class="day-tag">休息</span>
+                            <div class="plan-exercises-preview">
+                                <div class="plan-exercise-row">
+                                    <div class="ex-left">
+                                        <div class="ex-icon">🫸</div>
+                                        <span class="ex-name">推日 (Push)</span>
+                                    </div>
+                                    <span class="ex-detail">6个动作</span>
+                                </div>
+                                <div class="plan-exercise-row">
+                                    <div class="ex-left">
+                                        <div class="ex-icon">🫷</div>
+                                        <span class="ex-name">拉日 (Pull)</span>
+                                    </div>
+                                    <span class="ex-detail">6个动作</span>
+                                </div>
                             </div>
-                        </div>
-
-                        <div class="plan-card">
-                            <div class="plan-header">
-                                <div class="plan-name">减脂塑形计划</div>
-                                <span class="plan-badge beginner">减脂</span>
-                            </div>
-                            <div class="plan-desc">高强度间歇训练，快速燃脂塑形</div>
-                            <div class="plan-days">
-                                <span class="day-tag">HIIT</span>
-                                <span class="day-tag">力量</span>
-                                <span class="day-tag">有氧</span>
+                            <div class="plan-footer">
+                                <span class="pf-label">暂未开始</span>
+                                <button class="pf-btn outline">查看详情 →</button>
                             </div>
                         </div>
 
                         <button class="add-plan-btn">
-                            <span>+</span>
+                            <span>＋</span>
                             创建自定义计划
                         </button>
                     </div>
@@ -1297,6 +3137,1159 @@
                         <div class="tab-item">
                             <span class="tab-icon">👤</span>
                             <span class="tab-label">我的</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面5: 计划详情页 -->
+        <div class="page-wrapper">
+            <div class="page-label">📋 计划详情</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <span>📶</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+
+                    <div class="page-content">
+                        <div class="workout-header">
+                            <div class="back-btn">
+                                <span>←</span>
+                                <span>计划详情</span>
+                            </div>
+                            <span style="font-size:20px; cursor:pointer;">⋯</span>
+                        </div>
+
+                        <!-- 计划信息卡 -->
+                        <div class="detail-hero">
+                            <div class="dh-name">新手胸背腿三分化</div>
+                            <div class="dh-desc">适合入门者的基础训练计划，渐进超负荷</div>
+                            <div class="dh-stats">
+                                <div class="dh-stat">
+                                    <div class="dhs-val">3天</div>
+                                    <div class="dhs-lbl">每周</div>
+                                </div>
+                                <div class="dh-stat">
+                                    <div class="dhs-val">14</div>
+                                    <div class="dhs-lbl">动作总数</div>
+                                </div>
+                                <div class="dh-stat">
+                                    <div class="dhs-val">60min</div>
+                                    <div class="dhs-lbl">预计时长</div>
+                                </div>
+                                <div class="dh-stat">
+                                    <div class="dhs-val">4周</div>
+                                    <div class="dhs-lbl">已训练</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 训练日选择 -->
+                        <div class="day-selector">
+                            <div class="day-chip active">💪 胸部日</div>
+                            <div class="day-chip">🔙 背部日</div>
+                            <div class="day-chip">🦵 腿部日</div>
+                        </div>
+
+                        <!-- 动作列表 -->
+                        <div class="section-title">📍 胸部日 - 动作列表</div>
+
+                        <div class="exercise-list-item">
+                            <div class="eli-index">1</div>
+                            <div class="eli-icon chest">🏋️</div>
+                            <div class="eli-info">
+                                <div class="eli-name">平板杠铃卧推</div>
+                                <div class="eli-sets">4 组 × 8-12 次</div>
+                            </div>
+                            <div class="eli-target">
+                                <div class="elt-val">60kg</div>
+                                <div class="elt-lbl">上次重量</div>
+                            </div>
+                        </div>
+
+                        <div class="exercise-list-item">
+                            <div class="eli-index">2</div>
+                            <div class="eli-icon chest">🤸</div>
+                            <div class="eli-info">
+                                <div class="eli-name">上斜哑铃卧推</div>
+                                <div class="eli-sets">3 组 × 10-12 次</div>
+                            </div>
+                            <div class="eli-target">
+                                <div class="elt-val">22kg</div>
+                                <div class="elt-lbl">上次重量</div>
+                            </div>
+                        </div>
+
+                        <div class="exercise-list-item">
+                            <div class="eli-index">3</div>
+                            <div class="eli-icon chest">🦋</div>
+                            <div class="eli-info">
+                                <div class="eli-name">哑铃飞鸟</div>
+                                <div class="eli-sets">3 组 × 12-15 次</div>
+                            </div>
+                            <div class="eli-target">
+                                <div class="elt-val">12kg</div>
+                                <div class="elt-lbl">上次重量</div>
+                            </div>
+                        </div>
+
+                        <div class="exercise-list-item">
+                            <div class="eli-index">4</div>
+                            <div class="eli-icon chest">🔽</div>
+                            <div class="eli-info">
+                                <div class="eli-name">绳索夹胸</div>
+                                <div class="eli-sets">3 组 × 15 次</div>
+                            </div>
+                            <div class="eli-target">
+                                <div class="elt-val">15kg</div>
+                                <div class="elt-lbl">上次重量</div>
+                            </div>
+                        </div>
+
+                        <div class="exercise-list-item">
+                            <div class="eli-index">5</div>
+                            <div class="eli-icon arm">💪</div>
+                            <div class="eli-info">
+                                <div class="eli-name">绳索下压 (三头)</div>
+                                <div class="eli-sets">3 组 × 12-15 次</div>
+                            </div>
+                            <div class="eli-target">
+                                <div class="elt-val">20kg</div>
+                                <div class="elt-lbl">上次重量</div>
+                            </div>
+                        </div>
+
+                        <button class="detail-start-btn">
+                            🚀 开始今日训练
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面6a: 创建计划 - Step 1 基本信息 -->
+        <div class="page-wrapper">
+            <div class="page-label">✏️ 创建计划 · 步骤1</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <span>📶</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+
+                    <div class="page-content">
+                        <div class="workout-header">
+                            <div class="back-btn">
+                                <span>←</span>
+                                <span>创建计划</span>
+                            </div>
+                        </div>
+
+                        <!-- 步骤指示器 -->
+                        <div class="step-progress">
+                            <div class="step-dot active">1</div>
+                            <div class="step-line"></div>
+                            <div class="step-dot pending">2</div>
+                            <div class="step-line"></div>
+                            <div class="step-dot pending">3</div>
+                        </div>
+                        <div class="step-labels">
+                            <span class="step-label-text active">基本信息</span>
+                            <span class="step-label-text">添加动作</span>
+                            <span class="step-label-text">预览确认</span>
+                        </div>
+
+                        <!-- 计划名称 -->
+                        <div class="form-group">
+                            <label class="form-label">📝 计划名称</label>
+                            <input class="form-input" type="text" placeholder="例如：我的力量训练" value="我的增肌计划">
+                        </div>
+
+                        <!-- 计划描述 -->
+                        <div class="form-group">
+                            <label class="form-label">📋 计划描述</label>
+                            <textarea class="form-input"
+                                placeholder="简要描述训练目标和方法...">针对上半身力量提升，采用渐进超负荷，适合有一定训练基础的健身者</textarea>
+                        </div>
+
+                        <!-- 训练目标 -->
+                        <div class="form-group">
+                            <label class="form-label">🎯 训练目标</label>
+                            <div class="goal-chips">
+                                <div class="goal-chip selected">💪 增肌</div>
+                                <div class="goal-chip">🔥 减脂</div>
+                                <div class="goal-chip selected">🏋️ 力量</div>
+                                <div class="goal-chip">🧘 体态矫正</div>
+                                <div class="goal-chip">🏃 体能</div>
+                                <div class="goal-chip">🤸 柔韧性</div>
+                            </div>
+                        </div>
+
+                        <!-- 训练级别 -->
+                        <div class="form-group">
+                            <label class="form-label">📊 训练级别</label>
+                            <div class="level-selector">
+                                <div class="level-option">
+                                    <div class="lo-icon">🌱</div>
+                                    <div class="lo-text">新手</div>
+                                </div>
+                                <div class="level-option selected">
+                                    <div class="lo-icon">💪</div>
+                                    <div class="lo-text">进阶</div>
+                                </div>
+                                <div class="level-option">
+                                    <div class="lo-icon">🔥</div>
+                                    <div class="lo-text">高级</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 每周频率 -->
+                        <div class="form-group">
+                            <label class="form-label">📅 每周训练天数</label>
+                            <div class="freq-selector">
+                                <div class="freq-option">
+                                    <div class="fo-num">2</div>
+                                    <div class="fo-label">天/周</div>
+                                </div>
+                                <div class="freq-option selected">
+                                    <div class="fo-num">3</div>
+                                    <div class="fo-label">天/周</div>
+                                </div>
+                                <div class="freq-option">
+                                    <div class="fo-num">4</div>
+                                    <div class="fo-label">天/周</div>
+                                </div>
+                                <div class="freq-option">
+                                    <div class="fo-num">5+</div>
+                                    <div class="fo-label">天/周</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 组间休息 -->
+                        <div class="form-group">
+                            <label class="form-label">⏱️ 默认组间休息</label>
+                            <div class="rest-options">
+                                <div class="rest-chip">30秒</div>
+                                <div class="rest-chip">60秒</div>
+                                <div class="rest-chip selected">90秒</div>
+                                <div class="rest-chip">120秒</div>
+                            </div>
+                        </div>
+
+                        <button class="form-next-btn">
+                            下一步：添加动作 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面6b: 创建计划 - Step 2 添加动作 -->
+        <div class="page-wrapper">
+            <div class="page-label">✏️ 创建计划 · 步骤2</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <span>📶</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+
+                    <div class="page-content">
+                        <div class="workout-header">
+                            <div class="back-btn">
+                                <span>←</span>
+                                <span>添加动作</span>
+                            </div>
+                        </div>
+
+                        <!-- 步骤指示器 -->
+                        <div class="step-progress">
+                            <div class="step-dot done">✓</div>
+                            <div class="step-line done"></div>
+                            <div class="step-dot active">2</div>
+                            <div class="step-line"></div>
+                            <div class="step-dot pending">3</div>
+                        </div>
+                        <div class="step-labels">
+                            <span class="step-label-text">基本信息</span>
+                            <span class="step-label-text active">添加动作</span>
+                            <span class="step-label-text">预览确认</span>
+                        </div>
+
+                        <!-- 当前编辑的训练日 -->
+                        <div class="day-selector">
+                            <div class="day-chip active">📅 Day 1 胸+三头</div>
+                            <div class="day-chip">📅 Day 2 背+二头</div>
+                            <div class="day-chip">📅 Day 3 腿部</div>
+                        </div>
+
+                        <!-- 搜索栏 -->
+                        <div class="search-bar">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" placeholder="搜索动作名称...">
+                        </div>
+
+                        <!-- 肌群筛选 -->
+                        <div class="muscle-filters">
+                            <div class="muscle-filter active">全部</div>
+                            <div class="muscle-filter">👊 胸部</div>
+                            <div class="muscle-filter">🫸 肩部</div>
+                            <div class="muscle-filter">💪 三头</div>
+                            <div class="muscle-filter">🔙 背部</div>
+                            <div class="muscle-filter">🦵 腿部</div>
+                        </div>
+
+                        <!-- 已选计数 -->
+                        <div class="selected-count-bar">
+                            <span class="scb-text">已选 <span>3</span> 个动作</span>
+                            <span class="scb-clear">清空</span>
+                        </div>
+
+                        <!-- 动作列表 -->
+                        <div class="exercise-pick-card selected">
+                            <div class="epc-check">✓</div>
+                            <div class="epc-icon chest-bg">🏋️</div>
+                            <div class="epc-info">
+                                <div class="epc-name">平板杠铃卧推</div>
+                                <div class="epc-muscle">主要: 胸大肌 · 辅助: 三角肌前束, 肱三头肌</div>
+                            </div>
+                            <div class="epc-sets-config">
+                                <div class="esc-val">4×8</div>
+                                <div class="esc-lbl">组×次</div>
+                            </div>
+                        </div>
+
+                        <div class="exercise-pick-card selected">
+                            <div class="epc-check">✓</div>
+                            <div class="epc-icon chest-bg">🤸</div>
+                            <div class="epc-info">
+                                <div class="epc-name">上斜哑铃卧推</div>
+                                <div class="epc-muscle">主要: 胸大肌上部 · 辅助: 三角肌前束</div>
+                            </div>
+                            <div class="epc-sets-config">
+                                <div class="esc-val">3×10</div>
+                                <div class="esc-lbl">组×次</div>
+                            </div>
+                        </div>
+
+                        <div class="exercise-pick-card selected">
+                            <div class="epc-check">✓</div>
+                            <div class="epc-icon chest-bg">🦋</div>
+                            <div class="epc-info">
+                                <div class="epc-name">蝴蝶机夹胸</div>
+                                <div class="epc-muscle">主要: 胸大肌内侧 · 孤立动作</div>
+                            </div>
+                            <div class="epc-sets-config">
+                                <div class="esc-val">3×12</div>
+                                <div class="esc-lbl">组×次</div>
+                            </div>
+                        </div>
+
+                        <div class="exercise-pick-card">
+                            <div class="epc-check"></div>
+                            <div class="epc-icon chest-bg">⬇️</div>
+                            <div class="epc-info">
+                                <div class="epc-name">下斜杠铃卧推</div>
+                                <div class="epc-muscle">主要: 胸大肌下部 · 辅助: 肱三头肌</div>
+                            </div>
+                            <div class="epc-sets-config">
+                                <div class="esc-val">—</div>
+                                <div class="esc-lbl"></div>
+                            </div>
+                        </div>
+
+                        <div class="exercise-pick-card">
+                            <div class="epc-check"></div>
+                            <div class="epc-icon arm-bg">💪</div>
+                            <div class="epc-info">
+                                <div class="epc-name">绳索下压</div>
+                                <div class="epc-muscle">主要: 肱三头肌 · 孤立动作</div>
+                            </div>
+                            <div class="epc-sets-config">
+                                <div class="esc-val">—</div>
+                                <div class="esc-lbl"></div>
+                            </div>
+                        </div>
+
+                        <div class="exercise-pick-card">
+                            <div class="epc-check"></div>
+                            <div class="epc-icon shoulder-bg">🫸</div>
+                            <div class="epc-info">
+                                <div class="epc-name">哑铃侧平举</div>
+                                <div class="epc-muscle">主要: 三角肌中束 · 孤立动作</div>
+                            </div>
+                            <div class="epc-sets-config">
+                                <div class="esc-val">—</div>
+                                <div class="esc-lbl"></div>
+                            </div>
+                        </div>
+
+                        <button class="form-next-btn">
+                            下一步：预览确认 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面6b-detail: 动作详情配置（点击动作后展开） -->
+        <div class="page-wrapper">
+            <div class="page-label">⚙️ 动作详情配置</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <span>📶</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+
+                    <div class="page-content">
+                        <div class="workout-header">
+                            <div class="back-btn">
+                                <span>←</span>
+                                <span>配置动作</span>
+                            </div>
+                        </div>
+
+                        <!-- 动作信息头 -->
+                        <div class="exercise-detail-card">
+                            <div class="ed-header">
+                                <div class="ed-icon chest-bg">🏋️</div>
+                                <div>
+                                    <div class="ed-title">平板杠铃卧推</div>
+                                    <div class="ed-subtitle">复合动作 · 胸大肌 · 三角肌前束 · 肱三头肌</div>
+                                </div>
+                            </div>
+
+                            <!-- 动作演示 GIF 占位 -->
+                            <div class="ed-gif-placeholder">
+                                <span class="egp-icon">🎬</span>
+                                <span class="egp-text">动作演示动画</span>
+                            </div>
+
+                            <!-- 难度指示 -->
+                            <div class="config-section">
+                                <div class="cs-label">💡 动作难度</div>
+                                <div
+                                    style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                                    <span style="font-size:12px;color:var(--text-muted)">中等偏难</span>
+                                    <span style="font-size:12px;color:var(--secondary)">⭐⭐⭐</span>
+                                </div>
+                                <div class="difficulty-bar">
+                                    <div class="db-fill moderate"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 组数与次数 -->
+                        <div class="config-section">
+                            <div class="cs-label">📊 组数与次数</div>
+                            <div class="stepper-row">
+                                <div class="stepper-group">
+                                    <div class="sg-label">组数 (Sets)</div>
+                                    <div class="stepper-control">
+                                        <div class="stepper-btn">−</div>
+                                        <div class="stepper-val">4</div>
+                                        <div class="stepper-btn">+</div>
+                                    </div>
+                                </div>
+                                <div class="stepper-group">
+                                    <div class="sg-label">次数 (Reps)</div>
+                                    <div class="stepper-control">
+                                        <div class="stepper-btn">−</div>
+                                        <div class="stepper-val">8</div>
+                                        <div class="stepper-btn">+</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 建议重量 -->
+                        <div class="config-section">
+                            <div class="cs-label">🏋️ 建议重量</div>
+                            <div class="weight-input-group">
+                                <div class="wig-btn">−</div>
+                                <input type="text" value="60" />
+                                <span class="wig-unit">kg</span>
+                                <div class="wig-btn">+</div>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;margin-top:8px;">
+                                <span style="font-size:11px;color:var(--text-muted)">上次使用: 55kg</span>
+                                <span style="font-size:11px;color:var(--success)">↑ +5kg 进步</span>
+                            </div>
+                        </div>
+
+                        <!-- 组间休息 -->
+                        <div class="config-section">
+                            <div class="cs-label">⏱️ 组间休息时间</div>
+                            <div class="rest-options">
+                                <div class="rest-chip">60秒</div>
+                                <div class="rest-chip selected">90秒</div>
+                                <div class="rest-chip">120秒</div>
+                                <div class="rest-chip">自定义</div>
+                            </div>
+                        </div>
+
+                        <!-- 超级组 -->
+                        <div class="config-section">
+                            <div class="cs-label">🔗 高级选项</div>
+                            <div class="toggle-row" style="margin-bottom:8px;">
+                                <div class="tr-left">
+                                    <span class="tr-icon">🔄</span>
+                                    <span class="tr-text">超级组 (Superset)</span>
+                                </div>
+                                <div class="toggle-switch" onclick="this.classList.toggle('on')"></div>
+                            </div>
+                            <div class="toggle-row">
+                                <div class="tr-left">
+                                    <span class="tr-icon">📉</span>
+                                    <span class="tr-text">递减组 (Drop Set)</span>
+                                </div>
+                                <div class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+                            </div>
+                        </div>
+
+                        <!-- 备注 -->
+                        <div class="config-section">
+                            <div class="cs-label">📝 训练备注</div>
+                            <textarea class="ed-notes"
+                                placeholder="例如：注意肩胛骨后缩下沉，杠铃触胸后爆发推起...">注意挺胸沉肩，下落至胸口1-2cm处停顿，爆发上推</textarea>
+                        </div>
+
+                        <button class="form-next-btn" style="background: var(--gradient-success);">
+                            ✅ 保存配置
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面6b-reorder: 已选动作排序管理 -->
+        <div class="page-wrapper">
+            <div class="page-label">📋 已选动作排序</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <span>📶</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+
+                    <div class="page-content">
+                        <div class="workout-header">
+                            <div class="back-btn">
+                                <span>←</span>
+                                <span>Day 1 · 胸+三头</span>
+                            </div>
+                        </div>
+
+                        <!-- 当日训练概览 -->
+                        <div class="workout-summary-card">
+                            <div class="wsc-item">
+                                <div class="wsi-val">5</div>
+                                <div class="wsi-lbl">动作数</div>
+                            </div>
+                            <div class="wsc-item">
+                                <div class="wsi-val">17</div>
+                                <div class="wsi-lbl">总组数</div>
+                            </div>
+                            <div class="wsc-item">
+                                <div class="wsi-val">~50</div>
+                                <div class="wsi-lbl">预计分钟</div>
+                            </div>
+                        </div>
+
+                        <div class="section-subtitle">
+                            ↕️ 拖拽排序
+                            <span class="ss-hint">(长按拖动调整顺序)</span>
+                        </div>
+
+                        <!-- 动作1 -->
+                        <div class="reorder-card">
+                            <span class="rc-drag">⠿</span>
+                            <div class="rc-idx">1</div>
+                            <div class="rc-info">
+                                <div class="rc-name">🏋️ 平板杠铃卧推</div>
+                                <div class="rc-config">
+                                    4组×8次 · 60kg
+                                    <span class="rc-edit">✏️ 编辑</span>
+                                </div>
+                            </div>
+                            <div class="rc-actions">
+                                <button class="rca-btn edit">⚙️</button>
+                                <button class="rca-btn delete">🗑️</button>
+                            </div>
+                        </div>
+
+                        <!-- 动作2 -->
+                        <div class="reorder-card">
+                            <span class="rc-drag">⠿</span>
+                            <div class="rc-idx">2</div>
+                            <div class="rc-info">
+                                <div class="rc-name">🤸 上斜哑铃卧推</div>
+                                <div class="rc-config">
+                                    3组×10次 · 22kg
+                                    <span class="rc-edit">✏️ 编辑</span>
+                                </div>
+                            </div>
+                            <div class="rc-actions">
+                                <button class="rca-btn edit">⚙️</button>
+                                <button class="rca-btn delete">🗑️</button>
+                            </div>
+                        </div>
+
+                        <!-- 动作3 -->
+                        <div class="reorder-card">
+                            <span class="rc-drag">⠿</span>
+                            <div class="rc-idx">3</div>
+                            <div class="rc-info">
+                                <div class="rc-name">🦋 蝴蝶机夹胸</div>
+                                <div class="rc-config">
+                                    3组×12次 · 30kg
+                                    <span class="rc-edit">✏️ 编辑</span>
+                                </div>
+                            </div>
+                            <div class="rc-actions">
+                                <button class="rca-btn edit">⚙️</button>
+                                <button class="rca-btn delete">🗑️</button>
+                            </div>
+                        </div>
+
+                        <!-- 动作4 -->
+                        <div class="reorder-card">
+                            <span class="rc-drag">⠿</span>
+                            <div class="rc-idx">4</div>
+                            <div class="rc-info">
+                                <div class="rc-name">💪 绳索下压</div>
+                                <div class="rc-config">
+                                    3组×12次 · 20kg
+                                    <span class="rc-edit">✏️ 编辑</span>
+                                </div>
+                            </div>
+                            <div class="rc-actions">
+                                <button class="rca-btn edit">⚙️</button>
+                                <button class="rca-btn delete">🗑️</button>
+                            </div>
+                        </div>
+
+                        <!-- 动作5 -->
+                        <div class="reorder-card">
+                            <span class="rc-drag">⠿</span>
+                            <div class="rc-idx">5</div>
+                            <div class="rc-info">
+                                <div class="rc-name">🫸 哑铃侧平举</div>
+                                <div class="rc-config">
+                                    3组×15次 · 8kg
+                                    <span class="rc-edit">✏️ 编辑</span>
+                                </div>
+                            </div>
+                            <div class="rc-actions">
+                                <button class="rca-btn edit">⚙️</button>
+                                <button class="rca-btn delete">🗑️</button>
+                            </div>
+                        </div>
+
+                        <button class="add-plan-btn" style="margin-top:8px; margin-bottom:12px;">
+                            <span>＋</span>
+                            继续添加动作
+                        </button>
+
+                        <button class="form-next-btn">
+                            确认完成 Day 1 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面6d: 动作库浏览 - 添加动作详情页 -->
+        <div class="page-wrapper">
+            <div class="page-label">📚 动作库浏览</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <span>📶</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+
+                    <div class="page-content">
+                        <div class="workout-header">
+                            <div class="back-btn">
+                                <span>←</span>
+                                <span>动作库</span>
+                            </div>
+                        </div>
+
+                        <!-- 搜索栏 -->
+                        <div class="search-bar">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" placeholder="搜索动作名称或肌群...">
+                        </div>
+
+                        <!-- 肌群分类卡片 -->
+                        <div class="config-section">
+                            <div class="cs-label">🎯 按肌群浏览</div>
+                            <div class="category-grid">
+                                <div class="category-card cc-chest active">
+                                    <div class="cc-icon">💪</div>
+                                    <div class="cc-name">胸部</div>
+                                    <div class="cc-count">12个动作</div>
+                                </div>
+                                <div class="category-card cc-back">
+                                    <div class="cc-icon">🔙</div>
+                                    <div class="cc-name">背部</div>
+                                    <div class="cc-count">14个动作</div>
+                                </div>
+                                <div class="category-card cc-shoulder">
+                                    <div class="cc-icon">🫸</div>
+                                    <div class="cc-name">肩部</div>
+                                    <div class="cc-count">10个动作</div>
+                                </div>
+                                <div class="category-card cc-legs">
+                                    <div class="cc-icon">🦵</div>
+                                    <div class="cc-name">腘部</div>
+                                    <div class="cc-count">11个动作</div>
+                                </div>
+                                <div class="category-card cc-arms">
+                                    <div class="cc-icon">💪</div>
+                                    <div class="cc-name">手臂</div>
+                                    <div class="cc-count">9个动作</div>
+                                </div>
+                                <div class="category-card cc-core">
+                                    <div class="cc-icon">🧘</div>
+                                    <div class="cc-name">核心</div>
+                                    <div class="cc-count">8个动作</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 热门/最近切换 -->
+                        <div class="lib-tabs">
+                            <div class="lib-tab active">🔥 热门动作</div>
+                            <div class="lib-tab">🕒 最近使用</div>
+                            <div class="lib-tab">⭐ 收藏</div>
+                        </div>
+
+                        <!-- 动作卡片1 -->
+                        <div class="ex-lib-card">
+                            <div class="elc-top">
+                                <div class="elc-icon chest-bg">🏋️</div>
+                                <div class="elc-info">
+                                    <div class="elc-name">平板杠铃卧推</div>
+                                    <div class="elc-type">复合动作 · 自由重量</div>
+                                </div>
+                                <div class="elc-diff medium">中等</div>
+                            </div>
+                            <div class="elc-muscles">
+                                <span class="elc-muscle-tag primary">胸大肌</span>
+                                <span class="elc-muscle-tag">三角肌前束</span>
+                                <span class="elc-muscle-tag">肱三头肌</span>
+                            </div>
+                            <div class="elc-bottom">
+                                <span class="elcb-rec">建议: 4组×8-12次</span>
+                                <button class="elcb-add">＋ 添加</button>
+                            </div>
+                        </div>
+
+                        <!-- 动作卡片2 -->
+                        <div class="ex-lib-card">
+                            <div class="elc-top">
+                                <div class="elc-icon chest-bg">🤸</div>
+                                <div class="elc-info">
+                                    <div class="elc-name">上斜哑铃卧推</div>
+                                    <div class="elc-type">复合动作 · 哑铃</div>
+                                </div>
+                                <div class="elc-diff medium">中等</div>
+                            </div>
+                            <div class="elc-muscles">
+                                <span class="elc-muscle-tag primary">胸大肌上部</span>
+                                <span class="elc-muscle-tag">三角肌前束</span>
+                            </div>
+                            <div class="elc-bottom">
+                                <span class="elcb-rec">建议: 3组×10-12次</span>
+                                <button class="elcb-add">＋ 添加</button>
+                            </div>
+                        </div>
+
+                        <!-- 动作卡片3 -->
+                        <div class="ex-lib-card">
+                            <div class="elc-top">
+                                <div class="elc-icon chest-bg">🦋</div>
+                                <div class="elc-info">
+                                    <div class="elc-name">蝴蝶机夹胸</div>
+                                    <div class="elc-type">孤立动作 · 器械</div>
+                                </div>
+                                <div class="elc-diff easy">简单</div>
+                            </div>
+                            <div class="elc-muscles">
+                                <span class="elc-muscle-tag primary">胸大肌内侧</span>
+                            </div>
+                            <div class="elc-bottom">
+                                <span class="elcb-rec">建议: 3组×12-15次</span>
+                                <button class="elcb-add">＋ 添加</button>
+                            </div>
+                        </div>
+
+                        <!-- 动作卡片4 -->
+                        <div class="ex-lib-card">
+                            <div class="elc-top">
+                                <div class="elc-icon chest-bg">⬇️</div>
+                                <div class="elc-info">
+                                    <div class="elc-name">下斜杠铃卧推</div>
+                                    <div class="elc-type">复合动作 · 自由重量</div>
+                                </div>
+                                <div class="elc-diff hard">困难</div>
+                            </div>
+                            <div class="elc-muscles">
+                                <span class="elc-muscle-tag primary">胸大肌下部</span>
+                                <span class="elc-muscle-tag">肱三头肌</span>
+                            </div>
+                            <div class="elc-bottom">
+                                <span class="elcb-rec">建议: 3组×8-10次</span>
+                                <button class="elcb-add">＋ 添加</button>
+                            </div>
+                        </div>
+
+                        <!-- 底部操作栏 -->
+                        <div class="bottom-action-bar">
+                            <span class="bab-info">已选 <span>3</span> 个动作</span>
+                            <button class="bab-btn">确认添加 →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面6e: 添加训练日 - 详细配置页 -->
+        <div class="page-wrapper">
+            <div class="page-label">📅 添加训练日</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <span>📶</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+
+                    <div class="page-content">
+                        <div class="workout-header">
+                            <div class="back-btn">
+                                <span>←</span>
+                                <span>添加训练日</span>
+                            </div>
+                        </div>
+
+                        <!-- 已有训练日预览 -->
+                        <div class="config-section">
+                            <div class="cs-label">📅 当前训练日安排</div>
+                            <div class="existing-days-preview">
+                                <div class="edp-card">
+                                    <div class="edpc-icon">💪</div>
+                                    <div class="edpc-name">Day 1 · 胸+三头</div>
+                                    <div class="edpc-count">5个动作</div>
+                                </div>
+                                <div class="edp-card">
+                                    <div class="edpc-icon">🔙</div>
+                                    <div class="edpc-name">Day 2 · 背+二头</div>
+                                    <div class="edpc-count">4个动作</div>
+                                </div>
+                                <div class="edp-card">
+                                    <div class="edpc-icon">🦵</div>
+                                    <div class="edpc-name">Day 3 · 腿部</div>
+                                    <div class="edpc-count">4个动作</div>
+                                </div>
+                                <div class="edp-card new-day">
+                                    <div class="edpc-icon">＋</div>
+                                    <div class="edpc-name">Day 4</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 训练日名称 -->
+                        <div class="form-group">
+                            <label class="form-label">✏️ 训练日名称</label>
+                            <input class="form-input" type="text" placeholder="例如：肩部+腹部" value="肩部专项日">
+                        </div>
+
+                        <!-- 图标选择 -->
+                        <div class="config-section">
+                            <div class="cs-label">🎨 选择图标</div>
+                            <div class="emoji-picker">
+                                <div class="emoji-pick">💪</div>
+                                <div class="emoji-pick">🔙</div>
+                                <div class="emoji-pick">🦵</div>
+                                <div class="emoji-pick selected">🫸</div>
+                                <div class="emoji-pick">🦶</div>
+                                <div class="emoji-pick">🧘</div>
+                                <div class="emoji-pick">🏋️</div>
+                                <div class="emoji-pick">🏃</div>
+                            </div>
+                        </div>
+
+                        <!-- 目标肌群 -->
+                        <div class="config-section">
+                            <div class="cs-label">🎯 目标肌群（可多选）</div>
+                            <div class="muscle-multi-select">
+                                <div class="muscle-select-item selected">
+                                    <span class="msi-icon">🫸</span>
+                                    <span class="msi-name">肩部</span>
+                                    <span class="msi-check">✓</span>
+                                </div>
+                                <div class="muscle-select-item">
+                                    <span class="msi-icon">💪</span>
+                                    <span class="msi-name">胸部</span>
+                                    <span class="msi-check">✓</span>
+                                </div>
+                                <div class="muscle-select-item">
+                                    <span class="msi-icon">🔙</span>
+                                    <span class="msi-name">背部</span>
+                                    <span class="msi-check">✓</span>
+                                </div>
+                                <div class="muscle-select-item selected">
+                                    <span class="msi-icon">🧘</span>
+                                    <span class="msi-name">核心</span>
+                                    <span class="msi-check">✓</span>
+                                </div>
+                                <div class="muscle-select-item">
+                                    <span class="msi-icon">🦵</span>
+                                    <span class="msi-name">腿部</span>
+                                    <span class="msi-check">✓</span>
+                                </div>
+                                <div class="muscle-select-item">
+                                    <span class="msi-icon">💪</span>
+                                    <span class="msi-name">手臂</span>
+                                    <span class="msi-check">✓</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 训练类型 -->
+                        <div class="config-section">
+                            <div class="cs-label">🏠 训练类型</div>
+                            <div class="training-type-grid">
+                                <div class="type-card selected">
+                                    <div class="tc-icon">🏋️</div>
+                                    <div class="tc-name">力量训练</div>
+                                    <div class="tc-desc">重量 · 低次数</div>
+                                </div>
+                                <div class="type-card">
+                                    <div class="tc-icon">💪</div>
+                                    <div class="tc-name">增肌训练</div>
+                                    <div class="tc-desc">中量 · 中次数</div>
+                                </div>
+                                <div class="type-card">
+                                    <div class="tc-icon">🔥</div>
+                                    <div class="tc-name">耐力训练</div>
+                                    <div class="tc-desc">轻量 · 高次数</div>
+                                </div>
+                                <div class="type-card">
+                                    <div class="tc-icon">⚡</div>
+                                    <div class="tc-name">HIIT</div>
+                                    <div class="tc-desc">间歇 · 高强度</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 预计时长 -->
+                        <div class="config-section">
+                            <div class="cs-label">⏱️ 预计训练时长</div>
+                            <div class="duration-display">
+                                <div class="dd-val">45</div>
+                                <div class="dd-unit">分钟</div>
+                                <div class="dd-slider">
+                                    <div class="dds-fill"></div>
+                                    <div class="dds-handle"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 休息日开关 -->
+                        <div class="config-section">
+                            <div class="cs-label">💤 特殊设置</div>
+                            <div class="toggle-row" style="margin-bottom:8px;">
+                                <div class="tr-left">
+                                    <span class="tr-icon">🛑</span>
+                                    <span class="tr-text">标记为休息日</span>
+                                </div>
+                                <div class="toggle-switch"></div>
+                            </div>
+                            <div class="toggle-row">
+                                <div class="tr-left">
+                                    <span class="tr-icon">🔔</span>
+                                    <span class="tr-text">训练提醒</span>
+                                </div>
+                                <div class="toggle-switch on"></div>
+                            </div>
+                        </div>
+
+                        <button class="form-next-btn" style="background: var(--gradient-success);">
+                            ✅ 确认添加训练日
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面6c: 创建计划 - Step 3 预览确认 -->
+        <div class="page-wrapper">
+            <div class="page-label">✏️ 创建计划 · 步骤3</div>
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <span>📶</span>
+                            <span>🔋</span>
+                        </div>
+                    </div>
+
+                    <div class="page-content">
+                        <div class="workout-header">
+                            <div class="back-btn">
+                                <span>←</span>
+                                <span>预览确认</span>
+                            </div>
+                        </div>
+
+                        <!-- 步骤指示器 -->
+                        <div class="step-progress">
+                            <div class="step-dot done">✓</div>
+                            <div class="step-line done"></div>
+                            <div class="step-dot done">✓</div>
+                            <div class="step-line done"></div>
+                            <div class="step-dot active">3</div>
+                        </div>
+                        <div class="step-labels">
+                            <span class="step-label-text">基本信息</span>
+                            <span class="step-label-text">添加动作</span>
+                            <span class="step-label-text active">预览确认</span>
+                        </div>
+
+                        <!-- 计划概览 -->
+                        <div class="preview-summary">
+                            <div class="ps-name">我的增肌计划</div>
+                            <div class="ps-desc">针对上半身力量提升，采用渐进超负荷</div>
+                            <div class="ps-tags">
+                                <span class="ps-tag">💪 进阶</span>
+                                <span class="ps-tag">📅 3天/周</span>
+                                <span class="ps-tag">⏱️ 90秒休息</span>
+                                <span class="ps-tag">🎯 增肌 · 力量</span>
+                            </div>
+                        </div>
+
+                        <!-- Day 1 预览 -->
+                        <div class="preview-day-section">
+                            <div class="preview-day-header">
+                                <div class="pdh-icon">💪</div>
+                                <div class="pdh-info">
+                                    <div class="pdh-name">Day 1 · 胸部 + 三头</div>
+                                    <div class="pdh-count">3个动作 · 预计45分钟</div>
+                                </div>
+                            </div>
+                            <div class="preview-exercise-row">
+                                <span class="per-idx">1</span>
+                                <span class="per-name">🏋️ 平板杠铃卧推</span>
+                                <span class="per-sets">4组×8次</span>
+                            </div>
+                            <div class="preview-exercise-row">
+                                <span class="per-idx">2</span>
+                                <span class="per-name">🤸 上斜哑铃卧推</span>
+                                <span class="per-sets">3组×10次</span>
+                            </div>
+                            <div class="preview-exercise-row">
+                                <span class="per-idx">3</span>
+                                <span class="per-name">🦋 蝴蝶机夹胸</span>
+                                <span class="per-sets">3组×12次</span>
+                            </div>
+                        </div>
+
+                        <!-- Day 2 预览 -->
+                        <div class="preview-day-section">
+                            <div class="preview-day-header">
+                                <div class="pdh-icon">🔙</div>
+                                <div class="pdh-info">
+                                    <div class="pdh-name">Day 2 · 背部 + 二头</div>
+                                    <div class="pdh-count">4个动作 · 预计50分钟</div>
+                                </div>
+                            </div>
+                            <div class="preview-exercise-row">
+                                <span class="per-idx">1</span>
+                                <span class="per-name">🏋️ 引体向上</span>
+                                <span class="per-sets">4组×6次</span>
+                            </div>
+                            <div class="preview-exercise-row">
+                                <span class="per-idx">2</span>
+                                <span class="per-name">🚣 杠铃划船</span>
+                                <span class="per-sets">4组×8次</span>
+                            </div>
+                            <div class="preview-exercise-row">
+                                <span class="per-idx">3</span>
+                                <span class="per-name">🔽 高位下拉</span>
+                                <span class="per-sets">3组×10次</span>
+                            </div>
+                            <div class="preview-exercise-row">
+                                <span class="per-idx">4</span>
+                                <span class="per-name">💪 哑铃弯举</span>
+                                <span class="per-sets">3组×12次</span>
+                            </div>
+                        </div>
+
+                        <!-- Day 3 预览 -->
+                        <div class="preview-day-section">
+                            <div class="preview-day-header">
+                                <div class="pdh-icon">🦵</div>
+                                <div class="pdh-info">
+                                    <div class="pdh-name">Day 3 · 腿部</div>
+                                    <div class="pdh-count">4个动作 · 预计55分钟</div>
+                                </div>
+                            </div>
+                            <div class="preview-exercise-row">
+                                <span class="per-idx">1</span>
+                                <span class="per-name">🏋️ 杠铃深蹲</span>
+                                <span class="per-sets">4组×8次</span>
+                            </div>
+                            <div class="preview-exercise-row">
+                                <span class="per-idx">2</span>
+                                <span class="per-name">🦵 腿举</span>
+                                <span class="per-sets">4组×10次</span>
+                            </div>
+                            <div class="preview-exercise-row">
+                                <span class="per-idx">3</span>
+                                <span class="per-name">🔄 罗马椅硬拉</span>
+                                <span class="per-sets">3组×10次</span>
+                            </div>
+                            <div class="preview-exercise-row">
+                                <span class="per-idx">4</span>
+                                <span class="per-name">🦶 坐姿提踵</span>
+                                <span class="per-sets">3组×15次</span>
+                            </div>
+                        </div>
+
+                        <div class="btn-row">
+                            <button class="btn-secondary">← 返回修改</button>
+                            <button class="btn-primary">✅ 确认创建</button>
                         </div>
                     </div>
                 </div>
@@ -1387,7 +4380,7 @@
     </div>
 
     <script>
-        // 添加一些交互效果
+        // Tab 交互
         document.querySelectorAll('.tab-item').forEach(tab => {
             tab.addEventListener('click', function () {
                 const parent = this.closest('.tab-bar');
@@ -1396,16 +4389,113 @@
             });
         });
 
-        document.querySelectorAll('.stats-tab').forEach(tab => {
+        // 通用 tab 交互
+        document.querySelectorAll('.stats-tab, .plan-tab').forEach(tab => {
             tab.addEventListener('click', function () {
-                const parent = this.closest('.stats-tabs');
-                parent.querySelectorAll('.stats-tab').forEach(t => t.classList.remove('active'));
+                const parent = this.parentElement;
+                parent.querySelectorAll('.stats-tab, .plan-tab').forEach(t => t.classList.remove('active'));
                 this.classList.add('active');
             });
         });
 
+        // day chip 交互
+        document.querySelectorAll('.day-chip').forEach(chip => {
+            chip.addEventListener('click', function () {
+                const parent = this.parentElement;
+                parent.querySelectorAll('.day-chip').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // level option 交互
+        document.querySelectorAll('.level-option').forEach(opt => {
+            opt.addEventListener('click', function () {
+                this.parentElement.querySelectorAll('.level-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // goal chip 多选交互
+        document.querySelectorAll('.goal-chip').forEach(chip => {
+            chip.addEventListener('click', function () {
+                this.classList.toggle('selected');
+            });
+        });
+
+        // 频率选择
+        document.querySelectorAll('.freq-option').forEach(opt => {
+            opt.addEventListener('click', function () {
+                this.parentElement.querySelectorAll('.freq-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // 休息时间选择
+        document.querySelectorAll('.rest-chip').forEach(chip => {
+            chip.addEventListener('click', function () {
+                this.parentElement.querySelectorAll('.rest-chip').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // 肌群筛选
+        document.querySelectorAll('.muscle-filter').forEach(f => {
+            f.addEventListener('click', function () {
+                this.parentElement.querySelectorAll('.muscle-filter').forEach(m => m.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // 动作选择卡片
+        document.querySelectorAll('.exercise-pick-card').forEach(card => {
+            card.addEventListener('click', function () {
+                this.classList.toggle('selected');
+                const check = this.querySelector('.epc-check');
+                check.textContent = this.classList.contains('selected') ? '✓' : '';
+            });
+        });
+
+        // stepper 加减按钮
+        document.querySelectorAll('.stepper-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const val = this.parentElement.querySelector('.stepper-val');
+                let num = parseInt(val.textContent);
+                if (this.textContent === '+') num++;
+                else if (num > 1) num--;
+                val.textContent = num;
+            });
+        });
+
+        // weight 加减按钮
+        document.querySelectorAll('.wig-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const input = this.parentElement.querySelector('input');
+                let num = parseFloat(input.value) || 0;
+                if (this.textContent === '+') num += 2.5;
+                else if (num > 0) num -= 2.5;
+                input.value = num;
+            });
+        });
+
+        // toggle switch
+        document.querySelectorAll('.toggle-switch').forEach(toggle => {
+            toggle.addEventListener('click', function () {
+                this.classList.toggle('on');
+            });
+        });
+
+        // reorder card drag simulation
+        document.querySelectorAll('.reorder-card .rc-drag').forEach(handle => {
+            handle.addEventListener('mousedown', function () {
+                this.closest('.reorder-card').classList.add('dragging');
+            });
+        });
+        document.addEventListener('mouseup', function () {
+            document.querySelectorAll('.reorder-card.dragging').forEach(c => c.classList.remove('dragging'));
+        });
+
         // 按钮点击效果
-        document.querySelectorAll('button, .quick-item, .menu-item, .plan-card').forEach(el => {
+        document.querySelectorAll('button, .quick-item, .menu-item, .plan-card-enhanced, .exercise-list-item, .exercise-pick-card, .reorder-card, .stepper-btn, .wig-btn').forEach(el => {
             el.addEventListener('mousedown', function () {
                 this.style.transform = 'scale(0.98)';
             });
