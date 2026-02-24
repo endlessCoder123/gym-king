@@ -4494,8 +4494,61 @@
             document.querySelectorAll('.reorder-card.dragging').forEach(c => c.classList.remove('dragging'));
         });
 
+        // 肌群分类卡片（单选）
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function () {
+                this.closest('.category-grid').querySelectorAll('.category-card').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // 动作库 tab 切换
+        document.querySelectorAll('.lib-tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+                this.closest('.lib-tabs').querySelectorAll('.lib-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // emoji 选择器（单选）
+        document.querySelectorAll('.emoji-pick').forEach(pick => {
+            pick.addEventListener('click', function () {
+                this.closest('.emoji-picker').querySelectorAll('.emoji-pick').forEach(p => p.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // 目标肌群多选
+        document.querySelectorAll('.muscle-select-item').forEach(item => {
+            item.addEventListener('click', function () {
+                this.classList.toggle('selected');
+            });
+        });
+
+        // 训练类型卡片（单选）
+        document.querySelectorAll('.type-card').forEach(card => {
+            card.addEventListener('click', function () {
+                this.closest('.training-type-grid').querySelectorAll('.type-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // 添加按钮
+        document.querySelectorAll('.elcb-add').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (this.textContent.includes('已添加')) {
+                    this.textContent = '＋ 添加';
+                    this.style.background = '';
+                } else {
+                    this.textContent = '✓ 已添加';
+                    this.style.background = 'var(--gradient-success)';
+                }
+            });
+        });
+
         // 按钮点击效果
-        document.querySelectorAll('button, .quick-item, .menu-item, .plan-card-enhanced, .exercise-list-item, .exercise-pick-card, .reorder-card, .stepper-btn, .wig-btn').forEach(el => {
+        document.querySelectorAll('button, .quick-item, .menu-item, .plan-card-enhanced, .exercise-list-item, .exercise-pick-card, .reorder-card, .stepper-btn, .wig-btn, .category-card, .emoji-pick, .muscle-select-item, .type-card, .ex-lib-card').forEach(el => {
             el.addEventListener('mousedown', function () {
                 this.style.transform = 'scale(0.98)';
             });
