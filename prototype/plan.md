@@ -1,6 +1,6 @@
-# 健身微信小程序 - Gym King 规划文档
+# Gym King 健身小程序 - 规划文档
 
-> 🏋️ 一款帮助用户记录和追踪健身进度的微信小程序
+> 🏋️ 一款基于 **Taro** 的跨平台健身记录小程序，同时支持**微信小程序**和**支付宝小程序**
 
 ---
 
@@ -78,7 +78,7 @@ mindmap
 | **性能** | 首屏加载 < 2s | 小程序启动速度 |
 | **可用性** | 离线可用 | 支持离线记录，联网同步 |
 | **安全性** | 数据加密 | 用户数据安全存储 |
-| **兼容性** | iOS/Android | 微信最低版本要求 |
+| **兼容性** | 微信 + 支付宝 | Taro 一套代码，多端编译 |
 
 ---
 
@@ -262,36 +262,45 @@ flowchart LR
 
 | 层级 | 技术方案 | 说明 |
 |-----|---------|------|
-| **前端** | 微信小程序原生 + WXSS | 稳定性好，性能优 |
-| **UI框架** | WeUI / Vant Weapp | 微信官方组件库 |
-| **状态管理** | MobX-miniprogram | 轻量级状态管理 |
-| **后端** | 微信云开发 | 快速开发，免运维 |
-| **数据库** | 云开发数据库 (MongoDB) | 灵活的文档存储 |
-| **存储** | 云存储 | 用户头像等静态资源 |
+| **跨平台框架** | **Taro v3 (React)** | 一套代码编译为微信/支付宝小程序 |
+| **语言** | TypeScript | 类型安全，适合中大型项目 |
+| **UI框架** | NutUI-React (京东) | 专为 Taro + React 设计 |
+| **状态管理** | Zustand | 轻量，配合 React Hooks |
+| **后端** | 微信云开发 / 支付宝云开发 | 按平台自动切换 |
+| **数据库** | 云数据库 (MongoDB) | 灵活的文档存储 |
+| **存储** | 云存储 | 用户头像、动作图片 |
 | **函数** | 云函数 (Node.js) | 后端逻辑处理 |
+
+> [!NOTE]
+> Taro 支持通过 `process.env.TARO_ENV` 区分平台，实现微信/支付宝差异化逻辑（如登录 API）。
 
 ### 3.2 系统架构图
 
 ```mermaid
 graph TB
-    subgraph 客户端
-        A[微信小程序] --> A1[页面层 Pages]
+    subgraph Taro应用层
+        A["Taro + React (TypeScript)"] --> A1[页面层 Pages]
         A1 --> A2[组件层 Components]
         A2 --> A3[服务层 Services]
-        A3 --> A4[工具层 Utils]
+        A3 --> A4["工具层 Utils / Hooks"]
     end
-    
-    subgraph 微信云开发
-        B[云函数] --> B1[用户服务]
+
+    subgraph 编译目标
+        A -- "taro build --type weapp" --> W[微信小程序]
+        A -- "taro build --type alipay" --> AL[支付宝小程序]
+    end
+
+    subgraph 云后端
+        B[云函数 Node.js] --> B1[用户服务]
         B --> B2[训练服务]
         B --> B3[统计服务]
-        C[云数据库] --> C1[用户集合]
-        C --> C2[训练集合]
-        C --> C3[计划集合]
+        C[云数据库 MongoDB] --> C1[users]
+        C --> C2[workouts]
+        C --> C3[plans]
         D[云存储] --> D1[用户头像]
         D --> D2[动作图片]
     end
-    
+
     A3 --> B
     A3 --> C
     A3 --> D
@@ -301,44 +310,62 @@ graph TB
 
 ```
 gym-king/
-├── miniprogram/                 # 小程序主目录
-│   ├── app.js                   # 小程序入口
-│   ├── app.json                 # 全局配置
-│   ├── app.wxss                 # 全局样式
+├── src/                         # Taro 源码主目录
+│   ├── app.tsx                  # 小程序入口
+│   ├── app.config.ts            # 全局路由配置
+│   ├── app.scss                 # 全局样式
 │   │
 │   ├── pages/                   # 页面目录
-│   │   ├── index/               # 首页
-│   │   ├── workout/             # 训练页
-│   │   ├── plan/                # 计划页
+│   │   ├── index/               # 首页 (今日概览)
+│   │   ├── workout/             # 训练记录页
+│   │   │   ├── active/          # 进行中训练
+│   │   │   └── summary/         # 训练完成总结
+│   │   ├── plan/                # 训练计划页
+│   │   │   ├── list/            # 计划列表
+│   │   │   ├── create/          # 创建计划 (3步)
+│   │   │   └── detail/          # 计划详情
 │   │   ├── stats/               # 统计页
 │   │   └── profile/             # 个人中心
 │   │
-│   ├── components/              # 组件目录
-│   │   ├── workout-card/        # 训练卡片
-│   │   ├── stat-chart/          # 统计图表
-│   │   └── exercise-item/       # 动作项
+│   ├── components/              # 公共组件
+│   │   ├── ExerciseCard/        # 动作卡片
+│   │   ├── StepperInput/        # 数字步进器
+│   │   ├── StatChart/           # 统计图表
+│   │   └── DaySelector/         # 训练日选择
 │   │
 │   ├── services/                # 服务层
-│   │   ├── user.js              # 用户服务
-│   │   ├── workout.js           # 训练服务
-│   │   └── plan.js              # 计划服务
+│   │   ├── user.ts              # 用户服务
+│   │   ├── workout.ts           # 训练服务
+│   │   ├── plan.ts              # 计划服务
+│   │   └── cloud.ts             # 云开发封装
 │   │
-│   ├── utils/                   # 工具函数
-│   │   ├── request.js           # 请求封装
-│   │   ├── storage.js           # 本地存储
-│   │   └── date.js              # 日期处理
+│   ├── store/                   # Zustand 状态
+│   │   ├── useUserStore.ts
+│   │   ├── useWorkoutStore.ts
+│   │   └── usePlanStore.ts
 │   │
-│   └── assets/                  # 静态资源
-│       ├── images/
-│       └── icons/
+│   ├── hooks/                   # 自定义 Hooks
+│   │   ├── useTimer.ts          # 训练计时
+│   │   └── useCloudDB.ts        # 云数据库封装
+│   │
+│   └── utils/                   # 工具函数
+│       ├── request.ts
+│       ├── storage.ts
+│       └── date.ts
 │
-├── cloudfunctions/              # 云函数目录
-│   ├── user/                    # 用户相关
-│   ├── workout/                 # 训练相关
-│   └── stats/                   # 统计相关
+├── cloudfunctions/              # 云函数
+│   ├── user/
+│   ├── workout/
+│   └── stats/
+│
+├── config/                      # Taro 编译配置
+│   ├── index.ts                 # 通用配置
+│   ├── dev.ts                   # 开发环境
+│   └── prod.ts                  # 生产环境
 │
 ├── prototype/                   # 原型设计文件
-└── docs/                        # 项目文档
+├── project.config.json          # 微信开发者工具配置
+└── package.json
 ```
 
 ### 3.4 数据库设计
@@ -441,7 +468,7 @@ gym-king/
 
 | 接口 | 方法 | 描述 |
 |-----|------|------|
-| `/user/login` | POST | 微信登录 |
+| `/user/login` | POST | 登录（微信/支付宝，按 `TARO_ENV` 区分） |
 | `/user/profile` | GET | 获取用户信息 |
 | `/user/profile` | PUT | 更新用户信息 |
 | `/user/body-record` | POST | 记录身体数据 |
@@ -530,9 +557,11 @@ gantt
 
 ### 技术亮点
 
-1. 采用微信云开发，快速迭代
-2. 本地缓存 + 云同步，体验流畅
-3. 组件化设计，易于扩展
+1. **Taro 跨平台** — 一套 React(TSX) 代码同时编译微信 & 支付宝小程序
+2. **TypeScript 全栈** — 类型安全，减少运行时错误
+3. **本地缓存 + 云同步** — 离线可用，联网自动同步
+4. **Zustand 状态管理** — 轻量无样板代码，配合 Hooks 开发体验极佳
+5. **组件化架构** — 高复用性，易扩展新平台（如 H5、RN）
 
 ### 下一步行动
 
